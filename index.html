@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Titel im Browser-Tab -->
+    <title>💗 POST FOR VOLKI 💗</title>
+
+    <!-- Verknüpfung zur CSS-Datei -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- Wrapper: zentriert alles auf dem Bildschirm -->
+    <main class="wrap">
+
+      <!-- Die weiße Karte in der Mitte -->
+      <section class="card">
+
+        <!-- Bild oben -->
+        <!-- src = Pfad zum Bild -->
+        <!-- Du kannst hier den Dateinamen ändern -->
+        <img class="missyou" src="assets/missyou.jpeg" alt="MISSYOU" />
+
+        <!-- Hauptüberschrift -->
+         <h1>Hi zemer!</h1>
+
+        <!-- Untertitel -->
+        <p class="subtitle"> Do you miss me already?</p>
+
+
+        <!-- Button-Bereich -->
+        <div class="buttons">
+
+          <!-- YES Button -->
+         <button class="btn yes" type="button" onclick="handleYesClick()">
+            YES - of courseeee
+        </button>
+
+
+
+          <!-- NO Button -->
+         <button class="btn no" type="button">
+        NO - ich bin ein loser
+        </button>
+
+
+
+        </div>
+
+      </section>
+    </main>
+
+
+<script>
+  const noButton = document.querySelector(".no");
+
+const messages = ["HEYYY", "VOLKAAAAN", "Click YES!!!", "NCNCNCNC", "Schade, dann wohl nein 🥺"];
+
+let index = 0;
+let moveCount = 0;
+const maxMoves = 5;
+
+function moveNoButton() {
+  if (moveCount >= maxMoves) return;
+
+  noButton.textContent = messages[index];
+  index = (index + 1) % messages.length;
+
+  const padding = 16;
+  const bw = noButton.offsetWidth;
+  const bh = noButton.offsetHeight;
+
+  const maxX = window.innerWidth - bw - padding;
+  const maxY = window.innerHeight - bh - padding;
+
+  const x = Math.max(padding, Math.random() * maxX);
+  const y = Math.max(padding, Math.random() * maxY);
+
+  noButton.style.position = "fixed";
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+  noButton.style.transform = "none";
+
+  moveCount++;
+}
+
+// ✅ Desktop (Maus): Hover
+noButton.addEventListener("pointerenter", (e) => {
+  if (e.pointerType === "mouse") moveNoButton();
+});
+
+// ✅ Mobile (Touch): Antippen
+noButton.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" && moveCount < maxMoves) {
+    e.preventDefault();
+    moveNoButton();
+  } else if (moveCount >= maxMoves) {
+    window.location.href = "no.html";
+  }
+});
+
+
+// 💗 Herzen erstellen
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "🩷";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+// 💕 Herz-Regen starten
+function startHearts() {
+  setInterval(createHeart, 300);
+}
+
+function handleYesClick() {
+  startHearts();
+
+  // nach 2 Sekunden zur yes.html weiterleiten
+  setTimeout(() => {
+    window.location.href = "yes.html";
+  }, 3000);
+}
+
+
+</script>
+
+  </body>
+
+</html>
